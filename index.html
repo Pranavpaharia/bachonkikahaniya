@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dadi ka Kahani-Van — Panchatantra Stories for Kids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="site-hero">
+    <nav class="top-bar" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <span class="brand-badge">🪔 Dadi ka Kahani-Van</span>
+        <span class="brand-sub">Authentic Panchatantra</span>
+      </a>
+      <div class="top-actions">
+        <button id="favToggleBtn" type="button" class="nav-pill" title="Favorite Stories">❤️ Favorites</button>
+        <button id="nightBtn" type="button" class="nav-pill" title="Bedtime Night Mode">🌙 Night Mode</button>
+      </div>
+    </nav>
+
+    <div class="hero-inner" id="top">
+      <h1 class="hero-title">Suno, Padho aur Seekho<br/>Panchatantra ki Pyari Kahaniyan</h1>
+      <p id="heroStats" class="hero-sub">77 Kid-Safe Stories • Ages 5–12 • Hinglish + Hindi</p>
+      <div class="hero-actions">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search story, animal or moral..." aria-label="Search stories" />
+        </div>
+        <button id="surpriseBtn" type="button" class="btn btn-primary">✨ Surprise Story</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-wrap">
+    <section aria-label="5 Books of Panchatantra">
+      <h2 class="section-title">📚 Panchatantra ki 5 Books</h2>
+      <div id="bookGrid" class="book-grid"></div>
+    </section>
+
+    <section aria-label="Story Topics" style="margin-top:2.2rem;">
+      <h2 class="section-title">🌈 Choose a Topic</h2>
+      <div id="catBar" class="cat-bar"></div>
+      <div class="filter-row">
+        <span id="countLabel" class="count-label">77 stories</span>
+        <select id="safetyFilter" class="safety-select" aria-label="Filter by kid safety">
+          <option value="all">All Kid-Safe Stories</option>
+          <option value="safe">🌿 Super Easy (Safe)</option>
+          <option value="gentle_adapt">🌼 Softened Classic (Gentle)</option>
+        </select>
+      </div>
+    </section>
+
+    <section aria-label="Story Collection" style="margin-top:1.25rem;">
+      <div id="storyGrid" class="story-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Original Sanskrit Source: <strong>Purnabhadra (1199 CE) • Johannes Hertel Edition (1908)</strong></p>
+    <p>Loving, Kid-Friendly Panchatantra Stories — Ages 5 to 12</p>
+  </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-hidden="true">
+    <div id="readerSheet" class="reader-sheet">
+      <div class="progress-track"><span id="progressBar" class="progress-fill"></span></div>
+      <div class="reader-head">
+        <div class="reader-head-text">
+          <div id="readerMeta" class="reader-meta"></div>
+          <h2 id="readerTitle" class="reader-title"></h2>
+        </div>
+        <div class="reader-tools">
+          <button id="fontDownBtn" type="button" class="icon-btn" title="Smaller text">A-</button>
+          <button id="fontUpBtn" type="button" class="icon-btn" title="Bigger text">A+</button>
+          <button id="modalFavBtn" type="button" class="nav-pill" title="Add to Favorites">🤍 Save</button>
+          <button id="closeModalBtn" type="button" class="icon-btn" title="Close reader">✕</button>
+        </div>
+      </div>
+
+      <div class="audio-box">
+        <div class="audio-buttons">
+          <button id="readAloudBtn" type="button" class="btn btn-primary">🔊 Listen (Read Aloud)</button>
+          <button id="stopAloudBtn" type="button" class="btn btn-ghost">⏹ Stop</button>
+        </div>
+        <div id="readerAudioPlayer" class="audio-player-slot"></div>
+      </div>
+
+      <div id="readerSloka" class="sloka-box"></div>
+      <article id="readerBody" class="story-body"></article>
+      <div id="readerMoral" class="moral-box"></div>
+
+      <div class="reader-nav">
+        <button id="prevStoryBtn" type="button" class="btn btn-ghost">← Previous Story</button>
+        <button id="nextStoryBtn" type="button" class="btn btn-primary">Next Story →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/stories.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
